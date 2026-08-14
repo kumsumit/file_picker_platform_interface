@@ -5,6 +5,7 @@ export 'src/file_picker_options/android_options.dart';
 export 'src/file_picker_options/desktop_window_options.dart';
 export 'src/file_picker_options/linux_options.dart';
 export 'src/file_picker_options/web_options.dart';
+export 'src/file_picker_options/windows_options.dart';
 export 'src/file_picker_platform_interface.dart';
 export 'src/method_channel_file_picker.dart';
 export 'src/platform_file.dart';

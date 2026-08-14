@@ -125,24 +125,24 @@ abstract class FilePickerPlatform extends PlatformInterface {
     throw UnimplementedError('getDirectoryPath() has not been implemented.');
   }
 
-  /// Clear the temporary files created by the underlying file picker.
-  Future<void> clearTemporaryFiles() async {
-    throw UnimplementedError('clearTemporaryFiles() has not been implemented.');
-  }
+  /// Asks the underlying platform to remove any temporary files created by this plugin.
+  ///
+  /// Default implementation is a no-op for platforms that do not create temporary files.
+  Future<void> clearTemporaryFiles() async {}
 
   /// Save the given [bytes] to a file with the given [fileName], using the native save file dialog.
   ///
-  /// The [fileName] should include the file extension, e.g. `myFile.txt`.
-  /// The [mimeType] should be a valid MIME type for the file, e.g. `text/plain`.
-  /// The [dialogTitle], if provided, will be used as title for the save file dialog.
-  /// The [initialDirectory], if provided, will be used as the path for the initial directory of the save file dialog.
-  /// The [onFileSaving] callback, if provided, will be called when the save file dialog is saving the file.
+  /// The [fileName] parameter specifies the default file name for saving (e.g. `myFile.txt`).
+  /// The [bytes] parameter contains the raw byte data to write.
+  /// The [mimeType] parameter specifies the MIME type of the file (e.g. `application/pdf`).
+  /// The [dialogTitle], if provided, will be used as the title for the save file dialog.
+  /// The [initialDirectory], if provided, will be used as the initial directory path for the save file dialog.
+  /// The [onFileSaving] callback, if provided, is triggered when the save dialog changes status.
   ///
   /// The [windowsOptions], [linuxOptions], and [webOptions] parameters
-  /// allow for platform-specific configurations when configuring the save file dialog.
-  /// See their respective classes for more details on the available options.
+  /// allow platform-specific configurations for the save file dialog.
   ///
-  /// Returns the [Uri] of the saved file, or null if the user cancels the operation.
+  /// Returns the [Uri] of the saved file, or `null` if the user canceled the operation.
   /// Depending on the platform, the [Uri.scheme] may be `file`, `content`, `http(s)`, `data` or `blob`.
   Future<Uri?> saveFile({
     required String fileName,

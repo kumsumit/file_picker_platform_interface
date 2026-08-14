@@ -17,7 +17,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  plugin_platform_interface:
+  plugin_platform_interface: 
     git: https://github.com/kumsumit/plugin_platform_interface.git
   cross_file: ^0.3.5+4
   path: ^1.9.1
