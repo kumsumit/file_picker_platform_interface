@@ -1,9 +1,9 @@
 name: file_picker_platform_interface
-description: A common platform interface for the file_picker plugin.
-version: 3.0.0
+description: A common platform interface for the file_picker plugin, defining the shared API surface and data contracts across platforms.
+version: 4.6.0
 publish_to: none
-homepage: https://github.com/miguelpruivo/flutter_file_picker/tree/master/packages/file_picker_platform_interface
-repository: https://github.com/miguelpruivo/flutter_file_picker/tree/master/packages/file_picker_platform_interface
+homepage: https://github.com/vicajilau/flutter_file_picker/tree/main/packages/file_picker_platform_interface
+repository: https://github.com/vicajilau/flutter_file_picker/tree/main/packages/file_picker_platform_interface
 topics:
   - file-picker
   - platform-interface
@@ -11,15 +11,15 @@ topics:
 resolution: workspace
 
 environment:
-  sdk: ">=3.12.0 <4.0.0"
-  flutter: ">=3.44.0"
+  sdk: ">=3.14.0 <4.0.0"
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
     sdk: flutter
-  plugin_platform_interface: 
+  plugin_platform_interface:
     git: https://github.com/kumsumit/plugin_platform_interface.git
-  cross_file: ^0.3.5+4
+  cross_file: ^0.4.1
   path: ^1.9.1
 
 dev_dependencies:

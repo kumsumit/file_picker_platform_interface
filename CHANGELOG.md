@@ -1,3 +1,57 @@
+## 4.6.0
+
+- Added `package:file_picker_platform_interface/internal.dart`, with the code the desktop platform packages share to write `saveFileFromStream()` data. It is not part of the public API.
+
+## 4.5.0
+
+- Added a `darwinOptions` parameter to `saveFile()` and `saveFileFromStream()`. Implementations must add it to their overrides. [#2373](https://github.com/vicajilau/flutter_file_picker/issues/2373)
+- Added `saveExtensions` and `enforceSaveExtension` to `DarwinOptions` and `WindowsOptions`, and `saveExtensions` to `LinuxOptions`. [#2373](https://github.com/vicajilau/flutter_file_picker/issues/2373)
+- Deprecated the `allowedExtensions` parameter of `saveFile()`, in favor of `saveExtensions`. [#2373](https://github.com/vicajilau/flutter_file_picker/issues/2373)
+
+## 4.4.0
+
+- Added `WindowsOptions.addToRecent`, `false` by default. It sets whether the picked files and folders are added to the Windows recent documents list.
+- `saveFile()` takes `allowedExtensions` again. Implementations must add it to their overrides, and may ignore it. [#2369](https://github.com/vicajilau/flutter_file_picker/issues/2369)
+- Added `FilePickerPlatform.saveFileFromStream()`, which saves a `Stream<Uint8List>` chunk by chunk. 
+- Added `supportsSaveFileFromStream` to indicate whether `FilePickerPlatform.saveFileFromStream()` is supported.
+
+## 4.3.0
+
+- Added `FilePickerPlatform.pickDirectory()`, which returns the `Uri` of the picked directory. By default it calls `getDirectoryPath()` and turns the path into a `file` URI, so existing implementations keep working.
+
+## 4.2.0
+
+- Added `DarwinOptions.copyMedia`, `true` by default. [#2245](https://github.com/vicajilau/flutter_file_picker/issues/2245)
+
+## 4.1.0
+
+- Added `DarwinOptions.orderedSelection`, `true` by default. Set it to `false` to restore swipe to select in the iOS photo library picker. [#2241](https://github.com/vicajilau/flutter_file_picker/issues/2241)
+
+## 4.0.0
+
+- **BREAKING CHANGE**: `PlatformFile.length()` now returns `Future<int?>` instead of `Future<int>`, matching `lengthSync()`. `null` means the length could not be determined (e.g. a failed disk read), distinct from a genuinely empty file, which still returns `0`. Previously both cases returned `0`, with no way to tell them apart. [#2197](https://github.com/vicajilau/flutter_file_picker/issues/2197)
+
+## 3.4.0
+
+- Added `acceptLabel` to `WindowsOptions` and `DarwinOptions`, letting callers set the confirm button text of the file dialog. On Windows it applies to `pickFile()`, `pickFiles()`, `getDirectoryPath()`, and `saveFile()`; on macOS only to `pickFile()`/`pickFiles()` (`getDirectoryPath()`/`saveFile()` do not accept `DarwinOptions`). Has no effect on iOS, Android or Web. [#1861](https://github.com/vicajilau/flutter_file_picker/issues/1861)
+
+## 3.3.0
+
+- Added `PlatformFile.lengthSync()`, a nullable `int` returning the file's length in bytes as provided by the underlying file picker result, or `null` when it did not report one. Named to pair with the existing `length()`, the same way `dart:io`'s `File` does.
+
+## 3.2.0
+
+- Added `FilePickerPlatform.skipEntitlementsChecks()`, a no-op default hook that platform implementations can override. Lets `file_picker` dispatch through the platform interface instead of importing `file_picker_darwin` directly, which kept the facade package from being wasm compatible.
+- Added `DarwinOptions` and `DarwinAssetRepresentationMode`, letting callers request a specific asset representation (`current` or `compatible`) for media selected from the iOS photo library, instead of always using the system default (`automatic`). Restores functionality that was available before the Darwin implementation was rewritten (previously exposed as a way to disable compression), useful to avoid expensive transcoding for large HEVC, HDR, or slow-motion videos.
+
+## 3.1.0
+
+- Added `PlatformFile.extension`, restoring the pre-12.0 convenience getter that was dropped during the federated rewrite. Returns the file extension of `name` without the leading dot, or `null` if there is none.
+
+## 3.0.1
+
+- Improved package description, added example, and added missing API documentation.
+
 ## 3.0.0
 
 * Unified platform interface release for federated `file_picker` architecture.
