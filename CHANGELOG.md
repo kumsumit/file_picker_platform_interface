@@ -1,3 +1,8 @@
+## Unreleased
+
+- **BREAKING CHANGE**: `PlatformFile.xFile` now returns a `cross_file` 0.4 `XFile`, whose API differs from 0.3. Implementations must return a 0.4 `XFile`.
+- **BREAKING CHANGE**: Requires Flutter 3.50 and Dart 3.14 or newer.
+
 ## 4.6.0
 
 - Added `package:file_picker_platform_interface/internal.dart`, with the code the desktop platform packages share to write `saveFileFromStream()` data. It is not part of the public API.
